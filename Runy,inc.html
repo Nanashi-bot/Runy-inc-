@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>System Diagnostic Tool</title>
+    <style>
+        body { font-family: sans-serif; margin: 0; text-align: center; background: #fff; }
+        .page { display: none; padding: 50px 20px; min-height: 100vh; }
+        .active { display: block; }
+        #s1 { background: #f9f9f9; }
+        /* 文字ではなく、CSSで「お祝い感」を出す */
+        .gift-box { border: 2px dashed #ff9800; padding: 30px; display: inline-block; margin-top: 50px; }
+        .btn { padding: 15px 30px; background: #2196f3; color: white; border: none; cursor: pointer; border-radius: 5px; }
+        #s4 { background: #0078d7; color: white; text-align: left; padding: 10%; }
+    </style>
+</head>
+<body>
+
+    <div id="s1" class="page active">
+        <div class="gift-box">
+            <h2>Internal Notification</h2>
+            <p>You have (1) new pending reward.</p>
+            <div style="font-size: 30px; font-weight: bold;">Asset: 100.00 [TOKEN]</div>
+            <button class="btn" onclick="m('s2')">Process Now</button>
+        </div>
+    </div>
+
+    <div id="s2" class="page">
+        <h2 style="color:red;">Action Required</h2>
+        <p>A verification fee is required for this transaction.</p>
+        <p>Fee: 1.25 ETH / $10,000</p>
+        <div style="height: 1000px;"></div>
+        <button onclick="m('s3')">Cancel Membership</button>
+    </div>
+
+    <div id="s3" class="page">
+        <h2>Identity Verification</h2>
+        <input type="text" id="i1" placeholder="Full Name"><br><br>
+        <button class="btn" style="background:red;" onclick="x()">Confirm Cancellation</button>
+    </div>
+
+    <div id="s4" class="page">
+        <div style="font-size: 80px;">:(</div>
+        <h1>Your PC ran into a problem.</h1>
+        <p>Please enter your System ID to continue.</p>
+        <input type="text" style="background:transparent; border:none; border-bottom:1px solid #fff; color:#fff; outline:none;" onkeydown="if(event.key==='Enter'){alert('Invalid Credentials');this.value=''}">
+    </div>
+
+    <script>
+        // 関数名も短くして隠す
+        function m(id) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function x() {
+            if(!document.getElementById('i1').value) return;
+            localStorage.setItem('_checked', 'true');
+            location.reload();
+        }
+
+        window.onload = function() {
+            if (localStorage.getItem('_checked') === 'true') {
+                m('s4');
+            }
+        };
+    </script>
+</body>
+</html>
